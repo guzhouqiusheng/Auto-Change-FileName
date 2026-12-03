@@ -1,0 +1,1396 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>AETHER Pad Pro — Titanium meets Infinite Canvas</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@300;400;500;600;700;800&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      darkMode: 'class',
+      theme: {
+        extend: {
+          fontFamily: {
+            sans: ['"Plus Jakarta Sans"', '-apple-system', 'BlinkMacSystemFont', '"SF Pro Display"', 'Inter', 'sans-serif'],
+            mono: ['"JetBrains Mono"', 'monospace'],
+          },
+          colors: {
+            brand: {
+              black: '#000000',
+              deep: '#060709',
+              dark: '#0d0e14',
+              surface: '#14161f',
+              border: 'rgba(255, 255, 255, 0.08)',
+              accent: '#3b82f6',
+              glow: 'rgba(59, 130, 246, 0.15)',
+            }
+          },
+          keyframes: {
+            shimmer: {
+              '0%': { backgroundPosition: '-200% 0' },
+              '100%': { backgroundPosition: '200% 0' },
+            },
+            float: {
+              '0%, 100%': { transform: 'translateY(0px)' },
+              '50%': { transform: 'translateY(-8px)' },
+            },
+            pencilCharge: {
+              '0%, 100%': { opacity: 0.7, transform: 'scale(1)' },
+              '50%': { opacity: 1, transform: 'scale(1.02)' },
+            }
+          },
+          animation: {
+            shimmer: 'shimmer 7s linear infinite',
+            float: 'float 5s ease-in-out infinite',
+            pencilCharge: 'pencilCharge 3s ease-in-out infinite',
+          }
+        }
+      }
+    }
+  </script>
+  <style>
+    ::-webkit-scrollbar { width: 8px; }
+    ::-webkit-scrollbar-track { background: #000; }
+    ::-webkit-scrollbar-thumb { background: #26272e; border-radius: 4px; }
+    ::-webkit-scrollbar-thumb:hover { background: #3b3d47; }
+
+    .shimmer-text {
+      background: linear-gradient(90deg, #888 0%, #fff 25%, #777 50%, #fff 75%, #888 100%);
+      background-size: 200% auto;
+      color: transparent;
+      -webkit-background-clip: text;
+      background-clip: text;
+      animation: shimmer 8s linear infinite;
+    }
+
+    .glass-nav {
+      background: rgba(8, 9, 13, 0.75);
+      backdrop-filter: blur(20px);
+      -webkit-backdrop-filter: blur(20px);
+      border-bottom: 1px solid rgba(255, 255, 255, 0.07);
+    }
+
+    .glass-card {
+      background: rgba(18, 20, 29, 0.65);
+      backdrop-filter: blur(24px);
+      -webkit-backdrop-filter: blur(24px);
+      border: 1px solid rgba(255, 255, 255, 0.08);
+    }
+    .glass-card:hover {
+      border-color: rgba(255, 255, 255, 0.18);
+    }
+
+    .perspective-1400 { perspective: 1400px; }
+    .preserve-3d {
+      transform-style: preserve-3d;
+      transition: transform 0.18s cubic-bezier(0.1, 0.9, 0.2, 1);
+    }
+    
+    .pad-titanium-rim {
+      box-shadow: 
+        0 0 0 1px rgba(255, 255, 255, 0.14),
+        0 30px 80px -20px rgba(0, 0, 0, 0.95),
+        0 0 120px -30px var(--color-glow, rgba(59, 130, 246, 0.22));
+    }
+
+    input[type=range] {
+      -webkit-appearance: none;
+      background: rgba(255,255,255,0.15);
+      border-radius: 9999px;
+      height: 6px;
+    }
+    input[type=range]::-webkit-slider-thumb {
+      -webkit-appearance: none;
+      height: 20px;
+      width: 20px;
+      border-radius: 50%;
+      background: #ffffff;
+      cursor: pointer;
+      box-shadow: 0 0 12px rgba(255,255,255,0.8);
+      transition: transform 0.15s ease;
+    }
+    input[type=range]::-webkit-slider-thumb:hover { transform: scale(1.15); }
+  </style>
+</head>
+
+<body class="bg-black text-[#f5f5f7] font-sans antialiased overflow-x-hidden selection:bg-blue-600 selection:text-white">
+
+  <!-- GLOBAL NAV BAR -->
+  <header class="fixed top-0 left-0 right-0 z-50 transition-all duration-300" id="globalNav">
+    <div class="glass-nav">
+      <div class="max-w-7xl mx-auto px-6 h-12 flex items-center justify-between text-xs tracking-tight text-neutral-400">
+        <a href="#" class="flex items-center gap-2 text-white font-semibold text-sm hover:text-white transition">
+          <svg class="w-5 h-5 text-blue-500" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <polygon points="12 2 2 7 12 12 22 7 12 2" stroke-linecap="round" stroke-linejoin="round"/>
+            <polyline points="2 17 12 22 22 17" stroke-linecap="round" stroke-linejoin="round"/>
+            <polyline points="2 12 12 17 22 12" stroke-linecap="round" stroke-linejoin="round"/>
+          </svg>
+          <span class="tracking-widest uppercase text-xs font-bold text-white">AETHER</span>
+        </a>
+        <div class="hidden md:flex items-center space-x-8">
+          <a href="#overview" class="hover:text-white transition">Pad Pro</a>
+          <a href="#360-studio" class="hover:text-white transition">5.1mm Design</a>
+          <a href="#canvas-studio" class="hover:text-white transition">Pencil Pro 2</a>
+          <a href="#multitask" class="hover:text-white transition">Stage Matrix OS</a>
+          <a href="#performance" class="hover:text-white transition">Tensor Pad Max</a>
+          <a href="#specs" class="hover:text-white transition">Specs</a>
+        </div>
+        <div class="flex items-center space-x-5">
+          <button onclick="openConfigModal()" class="hover:text-white transition text-xs font-mono bg-white/10 px-3 py-1 rounded-full border border-white/10">
+            Order
+          </button>
+          <button onclick="openConfigModal()" class="hover:text-white transition" aria-label="Cart">
+            <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M16 11V7a4 4 0 00-8 0v4M5 9h14l1 12H4L5 9z"/></svg>
+          </button>
+        </div>
+      </div>
+    </div>
+
+    <!-- SUB-NAV PRODUCT STICKY BAR -->
+    <div class="border-b border-white/5 bg-black/85 backdrop-blur-md">
+      <div class="max-w-7xl mx-auto px-6 h-12 flex items-center justify-between">
+        <div class="flex items-baseline gap-3">
+          <span class="text-white font-bold text-base tracking-tight">AETHER Pad Pro</span>
+          <span class="hidden sm:inline-block text-[11px] text-blue-400 font-medium bg-blue-500/10 px-2 py-0.5 rounded-full border border-blue-500/20">Tandem OLED • 3nm</span>
+        </div>
+        <div class="flex items-center space-x-6 text-xs font-normal">
+          <nav class="hidden sm:flex items-center space-x-6 text-neutral-400">
+            <a href="#overview" class="text-white hover:text-white transition">Overview</a>
+            <a href="#360-studio" class="hover:text-white transition">Design</a>
+            <a href="#canvas-studio" class="hover:text-white transition">Studio Pen</a>
+            <a href="#multitask" class="hover:text-white transition">Multitask</a>
+            <a href="#specs" class="hover:text-white transition">Tech Specs</a>
+          </nav>
+          <button onclick="openConfigModal()" class="bg-blue-600 hover:bg-blue-500 text-white font-medium text-xs px-3.5 py-1.5 rounded-full transition duration-200 transform active:scale-95 shadow-lg shadow-blue-600/30">
+            Pre-Order from $899
+          </button>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <!-- HERO SECTION -->
+  <main>
+    <section id="overview" class="relative min-h-screen pt-36 pb-24 flex flex-col items-center justify-center overflow-hidden">
+      <!-- Glow ambient backdrop -->
+      <div id="heroGlow" class="absolute top-1/3 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[720px] h-[720px] bg-blue-600/15 rounded-full blur-[160px] pointer-events-none transition-colors duration-700"></div>
+
+      <div class="max-w-6xl mx-auto px-6 text-center z-10 w-full">
+        <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full border border-white/10 bg-white/5 text-xs text-neutral-300 font-medium mb-6">
+          <span class="w-2 h-2 rounded-full bg-blue-400 animate-ping"></span>
+          World's Thinnest Pro Tablet: Just 5.1 mm
+        </div>
+        
+        <h2 class="text-xs sm:text-sm uppercase tracking-[0.25em] text-neutral-400 font-semibold mb-2">AETHER Pad Pro 13"</h2>
+        <h1 class="text-5xl sm:text-7xl md:text-8xl font-extrabold tracking-tight text-white mb-6 leading-none">
+          Titanium meets <br>
+          <span class="shimmer-text">Infinite Canvas.</span>
+        </h1>
+        
+        <p class="max-w-2xl mx-auto text-lg sm:text-xl text-neutral-400 font-light mb-10 leading-relaxed">
+          13-inch Tandem OLED Ultra Retina XDR. 2,800 nits peak brightness. Powered by the 3nm Quantum Tensor Pad Max with haptic Pencil Pro 2.
+        </p>
+
+        <!-- CTAs -->
+        <div class="flex flex-wrap items-center justify-center gap-4 text-sm font-medium mb-10">
+          <button onclick="openConfigModal()" class="bg-white text-black hover:bg-neutral-200 px-7 py-3.5 rounded-full transition transform hover:scale-105 active:scale-95 duration-200 shadow-xl font-semibold">
+            Order Now from $899
+          </button>
+          <a href="#canvas-studio" class="flex items-center gap-2 text-blue-400 hover:text-blue-300 transition px-5 py-3 group">
+            Experience Pen Studio 
+            <svg class="w-4 h-4 transform group-hover:translate-x-1 transition" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 5l7 7-7 7"/></svg>
+          </a>
+        </div>
+
+        <!-- Color Palette Picker in Hero -->
+        <div class="flex flex-col items-center space-y-3 mb-10">
+          <div class="flex items-center space-x-3 bg-neutral-900/80 p-2 rounded-full border border-white/10 shadow-inner" id="colorPickerHero">
+            <button onclick="changePadColor('obsidian')" class="w-6 h-6 rounded-full bg-[#1b1c20] border-2 border-white ring-2 ring-blue-500/50 transition transform hover:scale-110" title="Cosmic Obsidian" data-color="obsidian"></button>
+            <button onclick="changePadColor('titanium')" class="w-6 h-6 rounded-full bg-[#8c8985] border-2 border-transparent transition transform hover:scale-110" title="Natural Titanium" data-color="titanium"></button>
+            <button onclick="changePadColor('dune')" class="w-6 h-6 rounded-full bg-[#c8b39b] border-2 border-transparent transition transform hover:scale-110" title="Starlight Dune" data-color="dune"></button>
+            <button onclick="changePadColor('cobalt')" class="w-6 h-6 rounded-full bg-[#203657] border-2 border-transparent transition transform hover:scale-110" title="Deep Cobalt" data-color="cobalt"></button>
+          </div>
+          <span id="currentColorLabel" class="text-xs tracking-wider text-neutral-400 font-medium">Finish: Cosmic Obsidian</span>
+        </div>
+
+        <!-- INTERACTIVE 3D TABLET HERO WITH MAGNETIC PENCIL DOCK -->
+        <div class="perspective-1400 max-w-4xl mx-auto relative group cursor-grab active:cursor-grabbing select-none" id="tabletContainer">
+          
+          <!-- Magnetic Stylus Dock on Top Edge -->
+          <div class="relative w-64 sm:w-80 mx-auto -mb-2 z-40 transition-all duration-300 flex justify-center">
+            <div id="magneticStylus" class="h-3 w-56 sm:w-72 bg-gradient-to-r from-neutral-200 via-white to-neutral-300 rounded-full shadow-lg border border-white/40 flex items-center justify-between px-3 relative cursor-pointer group/pencil hover:scale-105 transition" onclick="triggerPencilNotice()">
+              <div class="w-1.5 h-1.5 rounded-full bg-emerald-500 animate-pulse"></div>
+              <span class="text-[9px] font-mono text-black/70 font-semibold">AETHER PENCIL PRO 2 • 98%</span>
+              <div class="w-2 h-1 bg-neutral-400 rounded-sm"></div>
+            </div>
+            <!-- Battery popup notification -->
+            <div id="pencilPopup" class="absolute -top-10 bg-black/90 backdrop-blur-md text-white text-[11px] px-3 py-1 rounded-full border border-white/20 shadow-xl opacity-0 pointer-events-none transition-all duration-300">
+              ⚡ Squeeze & Barrel Roll Haptics Ready
+            </div>
+          </div>
+
+          <!-- Tablet 3D Body -->
+          <div id="tabletModel" class="preserve-3d relative w-[320px] sm:w-[580px] md:w-[700px] h-[230px] sm:h-[410px] md:h-[490px] mx-auto rounded-[36px] pad-titanium-rim p-3 sm:p-4 transition-colors duration-500" style="background: linear-gradient(145deg, #1f2127, #0e0f12);">
+            
+            <!-- Metallic edge perimeter lines -->
+            <div class="absolute inset-0 rounded-[36px] border-[2px] border-white/15 pointer-events-none"></div>
+
+            <!-- Speaker grills & magnetic connector simulation on edges -->
+            <div class="absolute -top-1 left-24 w-12 h-1 bg-white/20 rounded-full"></div>
+            <div class="absolute -top-1 right-24 w-12 h-1 bg-white/20 rounded-full"></div>
+            <div class="absolute -bottom-1 left-24 w-12 h-1 bg-white/20 rounded-full"></div>
+            <div class="absolute -bottom-1 right-24 w-12 h-1 bg-white/20 rounded-full"></div>
+            <div class="absolute -right-1 top-1/2 -translate-y-1/2 h-14 w-1 bg-amber-400/30 rounded-l"></div> <!-- Smart Connector -->
+
+            <!-- TANDEM OLED EXPANSIVE DISPLAY -->
+            <div class="w-full h-full bg-black rounded-[26px] overflow-hidden relative flex flex-col justify-between border border-white/10 shadow-inner">
+              
+              <!-- Screen Wallpaper Layer -->
+              <div id="padScreenBg" class="absolute inset-0 bg-gradient-to-tr from-[#0a0f24] via-[#05060a] to-[#1a102b] transition-all duration-700"></div>
+
+              <!-- Top Status Bar -->
+              <div class="relative z-30 px-6 pt-3 flex items-center justify-between text-[11px] font-mono text-white/70">
+                <div class="flex items-center gap-3">
+                  <span id="padClock">09:41 AM</span>
+                  <span class="text-neutral-500">Tue Oct 27</span>
+                </div>
+                <div class="flex items-center gap-2">
+                  <span class="bg-blue-500/20 text-blue-400 px-2 py-0.5 rounded text-[10px]">Wi-Fi 7</span>
+                  <span class="text-emerald-400">100%</span>
+                </div>
+              </div>
+
+              <!-- Tablet UI: Interactive Creative / Multitask Workspace Preview -->
+              <div class="relative z-20 px-6 py-2 flex-1 flex flex-col justify-center">
+                <div class="grid grid-cols-12 gap-3 h-full items-center">
+                  
+                  <!-- Left App: 3D Studio & Mesh Viewport -->
+                  <div class="col-span-7 glass-card rounded-2xl p-3 h-[90%] border border-white/10 flex flex-col justify-between relative overflow-hidden">
+                    <div class="flex items-center justify-between text-[11px] text-neutral-400 border-b border-white/10 pb-2">
+                      <span class="flex items-center gap-1.5 text-white font-medium">
+                        <span class="w-2 h-2 rounded-full bg-blue-500"></span> Unity 3D / Mesh Engine
+                      </span>
+                      <span class="font-mono text-emerald-400">120 FPS Tandem</span>
+                    </div>
+
+                    <!-- Simulated 3D Wireframe Canvas -->
+                    <div class="flex-1 flex items-center justify-center relative my-2">
+                      <div class="w-28 sm:w-36 h-28 sm:h-36 border border-blue-400/40 rounded-2xl rotate-12 flex items-center justify-center animate-pulse">
+                        <div class="w-20 sm:w-24 h-20 sm:h-24 border border-indigo-400/50 rounded-xl -rotate-45"></div>
+                      </div>
+                      <div class="absolute bottom-1 left-2 text-[9px] font-mono text-neutral-400">
+                        Vulkan RT Enabled • 4.2M Polygons
+                      </div>
+                    </div>
+
+                    <div class="flex gap-2">
+                      <span class="text-[10px] bg-white/10 px-2 py-0.5 rounded text-neutral-300">Shaders</span>
+                      <span class="text-[10px] bg-white/10 px-2 py-0.5 rounded text-neutral-300">Bake Light</span>
+                      <span class="text-[10px] bg-blue-600/30 text-blue-400 px-2 py-0.5 rounded ml-auto">Compile</span>
+                    </div>
+                  </div>
+
+                  <!-- Right App: Neural DAW Timeline & Logic Flow -->
+                  <div class="col-span-5 glass-card rounded-2xl p-3 h-[90%] border border-white/10 flex flex-col justify-between">
+                    <div class="flex items-center justify-between text-[11px] text-neutral-400 border-b border-white/10 pb-2">
+                      <span class="flex items-center gap-1.5 text-white font-medium">
+                        <span class="w-2 h-2 rounded-full bg-purple-500"></span> Logic Pro Space
+                      </span>
+                      <span class="font-mono text-purple-400">24-bit 96k</span>
+                    </div>
+
+                    <div class="space-y-2 my-auto">
+                      <div class="h-4 bg-white/5 rounded flex items-center px-2 gap-1 overflow-hidden">
+                        <span class="text-[9px] font-mono text-neutral-400 w-10">Synth</span>
+                        <div class="flex-1 flex gap-0.5 h-2 items-center">
+                          <span class="w-1 h-2 bg-purple-400 rounded"></span>
+                          <span class="w-2 h-3 bg-purple-500 rounded"></span>
+                          <span class="w-3 h-1 bg-purple-400 rounded"></span>
+                          <span class="w-2 h-2.5 bg-purple-300 rounded"></span>
+                        </div>
+                      </div>
+                      <div class="h-4 bg-white/5 rounded flex items-center px-2 gap-1 overflow-hidden">
+                        <span class="text-[9px] font-mono text-neutral-400 w-10">Drums</span>
+                        <div class="flex-1 flex gap-0.5 h-2 items-center">
+                          <span class="w-1.5 h-2 bg-blue-400 rounded"></span>
+                          <span class="w-1.5 h-3 bg-blue-500 rounded"></span>
+                          <span class="w-1.5 h-2 bg-blue-400 rounded"></span>
+                        </div>
+                      </div>
+                      <div class="h-4 bg-white/5 rounded flex items-center px-2 gap-1 overflow-hidden">
+                        <span class="text-[9px] font-mono text-neutral-400 w-10">Master</span>
+                        <div class="flex-1 flex gap-0.5 h-2 items-center">
+                          <span class="w-4 h-1.5 bg-emerald-400 rounded"></span>
+                          <span class="w-6 h-2 bg-emerald-500 rounded"></span>
+                        </div>
+                      </div>
+                    </div>
+
+                    <div class="flex justify-between items-center text-[10px] text-neutral-400 pt-1">
+                      <span>Spatial Mix Active</span>
+                      <span class="text-white font-mono">02:14.08</span>
+                    </div>
+                  </div>
+
+                </div>
+              </div>
+
+              <!-- Bottom Stage Manager Navigation Pill -->
+              <div class="relative z-20 pb-2 flex justify-center">
+                <div class="w-40 h-1 bg-white/40 rounded-full"></div>
+              </div>
+            </div>
+
+          </div>
+          <!-- Floor Reflection / Ambient shadow -->
+          <div class="w-96 sm:w-[500px] h-8 bg-blue-500/10 blur-2xl mx-auto mt-4 rounded-full"></div>
+        </div>
+
+        <p class="text-xs text-neutral-500 mt-4">Hover/drag on desktop or swipe on mobile to tilt tablet in 3D perspective</p>
+      </div>
+    </section>
+
+    <!-- SECTION: 5.1MM RAZOR DESIGN & 360 DEGREE STUDIO ROTATOR -->
+    <section id="360-studio" class="py-24 bg-brand-deep relative border-t border-white/5">
+      <div class="max-w-7xl mx-auto px-6">
+        <div class="text-center mb-16">
+          <p class="text-xs font-semibold uppercase tracking-widest text-blue-400 mb-2">Aerospace Titanium Unibody</p>
+          <h2 class="text-4xl sm:text-6xl font-extrabold text-white tracking-tight">Impossibly thin. Incredibly strong.</h2>
+          <p class="text-neutral-400 max-w-2xl mx-auto mt-4 text-sm sm:text-base">
+            At just 5.1 millimeters, AETHER Pad Pro is the thinnest device AETHER has ever created. Engineered from Grade 5 Titanium with zero structural compromise.
+          </p>
+        </div>
+
+        <div class="glass-card rounded-3xl p-6 sm:p-10 max-w-5xl mx-auto">
+          <div class="relative w-full h-80 sm:h-96 flex items-center justify-center overflow-hidden">
+            <!-- Simulated 360 rotating chassis -->
+            <div id="padRotatorChassis" class="relative transition-all duration-100 flex items-center justify-center">
+              
+              <!-- Tablet Backplate Visualizer -->
+              <div id="padRotatorBackplate" class="w-[300px] sm:w-[520px] h-[200px] sm:h-[340px] rounded-[32px] bg-gradient-to-tr from-[#16171b] via-[#23252b] to-[#121316] border-[3px] border-[#383a42] shadow-2xl relative p-5 flex flex-col justify-between transition-all duration-300">
+                
+                <!-- Dual Studio Camera + LiDAR Array -->
+                <div class="w-20 sm:w-24 h-20 sm:h-24 rounded-2xl bg-[#090a0d]/90 p-2 border border-white/10 shadow-lg grid grid-cols-2 gap-1.5">
+                  <div class="rounded-full bg-neutral-900 border border-neutral-700 flex items-center justify-center p-1">
+                    <div class="w-full h-full rounded-full bg-blue-900/60 border border-blue-400/30 flex items-center justify-center">
+                      <div class="w-2 h-2 rounded-full bg-blue-300/80"></div>
+                    </div>
+                  </div>
+                  <div class="rounded-full bg-neutral-900 border border-neutral-700 flex items-center justify-center p-1">
+                    <div class="w-full h-full rounded-full bg-neutral-800 border border-neutral-600 flex items-center justify-center">
+                      <div class="w-1.5 h-1.5 rounded-full bg-amber-400/80"></div>
+                    </div>
+                  </div>
+                  <!-- LiDAR Scanner Sensor -->
+                  <div class="col-span-2 rounded-full bg-neutral-950 border border-purple-500/40 flex items-center justify-center py-0.5">
+                    <span class="text-[7px] font-mono text-purple-300 font-semibold tracking-wider">LiDAR 3D</span>
+                  </div>
+                </div>
+
+                <!-- Three-pin Smart Connector & Thunderbolt Label -->
+                <div class="flex justify-between items-end">
+                  <div class="flex gap-2 items-center bg-black/40 px-3 py-1 rounded-full border border-white/10">
+                    <span class="w-1.5 h-1.5 rounded-full bg-amber-400"></span>
+                    <span class="w-1.5 h-1.5 rounded-full bg-amber-400"></span>
+                    <span class="w-1.5 h-1.5 rounded-full bg-amber-400"></span>
+                    <span class="text-[9px] font-mono text-neutral-400 ml-1">Smart Keyboard Dock</span>
+                  </div>
+                  
+                  <div class="text-right">
+                    <span class="text-[10px] tracking-[0.4em] font-bold text-white uppercase block">AETHER</span>
+                    <span class="text-[8px] font-mono text-neutral-500">Thunderbolt 4 • 40Gbps</span>
+                  </div>
+                </div>
+
+              </div>
+            </div>
+
+            <!-- Dynamic angle badge -->
+            <div class="absolute bottom-4 left-6 bg-black/60 backdrop-blur-md px-3 py-1.5 rounded-full border border-white/10 text-xs text-neutral-300">
+              Chassis Angle: <span id="padAngleValue" class="font-mono text-white">0° (Backplate)</span>
+            </div>
+          </div>
+
+          <!-- Slider Controls -->
+          <div class="w-full max-w-md mx-auto mt-6 space-y-3">
+            <div class="flex justify-between text-xs text-neutral-400 font-mono">
+              <span>0° (Back)</span>
+              <span>90° (5.1mm Edge)</span>
+              <span>180° (OLED Front)</span>
+              <span>360°</span>
+            </div>
+            <input type="range" id="padRotationSlider" min="0" max="360" value="0" class="w-full" oninput="handlePad360Slider(this.value)">
+            <p class="text-center text-xs text-neutral-500">Drag slider to rotate and inspect the 5.1mm profile and precision laser-etched ports.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- SECTION: CREATIVE CANVAS STUDIO & PENCIL PRO 2 DEMO -->
+    <section id="canvas-studio" class="py-24 bg-black relative border-t border-white/5">
+      <div class="max-w-7xl mx-auto px-6">
+        <div class="flex flex-col md:flex-row md:items-end justify-between mb-12 gap-6">
+          <div>
+            <p class="text-xs font-semibold uppercase tracking-widest text-emerald-400 mb-2">AETHER Pencil Pro 2</p>
+            <h2 class="text-4xl sm:text-6xl font-extrabold text-white tracking-tight">Pixel precision. Haptic soul.</h2>
+          </div>
+          <p class="text-neutral-400 max-w-md text-sm sm:text-base leading-relaxed">
+            With 4,096 levels of pressure, barrel roll orientation, and micro-actuator squeeze feedback. Test your strokes directly on our virtual tandem OLED glass below.
+          </p>
+        </div>
+
+        <!-- Interactive Drawing Pad Sandbox -->
+        <div class="glass-card rounded-3xl p-6 sm:p-8">
+          
+          <!-- Drawing Tools & Brush Bar -->
+          <div class="flex flex-wrap items-center justify-between gap-4 mb-6 pb-6 border-b border-white/10">
+            <!-- Brush Types -->
+            <div class="flex items-center gap-2">
+              <span class="text-xs text-neutral-400 font-medium mr-1">Tool:</span>
+              <button onclick="setBrush('ink')" id="brush-ink" class="brush-btn px-3 py-1.5 rounded-full text-xs font-semibold bg-white text-black transition">
+                Ink Calligraphy
+              </button>
+              <button onclick="setBrush('glow')" id="brush-glow" class="brush-btn px-3 py-1.5 rounded-full text-xs font-semibold bg-white/10 text-neutral-300 hover:bg-white/20 transition">
+                Cyber Glow
+              </button>
+              <button onclick="setBrush('pencil')" id="brush-pencil" class="brush-btn px-3 py-1.5 rounded-full text-xs font-semibold bg-white/10 text-neutral-300 hover:bg-white/20 transition">
+                Graphite Pencil
+              </button>
+              <button onclick="setBrush('eraser')" id="brush-eraser" class="brush-btn px-3 py-1.5 rounded-full text-xs font-semibold bg-white/10 text-neutral-300 hover:bg-white/20 transition">
+                Eraser
+              </button>
+            </div>
+
+            <!-- Color Palette for Canvas -->
+            <div class="flex items-center gap-2">
+              <span class="text-xs text-neutral-400 font-medium mr-1">Pigment:</span>
+              <button onclick="setCanvasColor('#3b82f6')" class="w-6 h-6 rounded-full bg-blue-500 border-2 border-white ring-2 ring-blue-500/50" data-pencolor="#3b82f6"></button>
+              <button onclick="setCanvasColor('#10b981')" class="w-6 h-6 rounded-full bg-emerald-500 border-2 border-transparent" data-pencolor="#10b981"></button>
+              <button onclick="setCanvasColor('#a855f7')" class="w-6 h-6 rounded-full bg-purple-500 border-2 border-transparent" data-pencolor="#a855f7"></button>
+              <button onclick="setCanvasColor('#f59e0b')" class="w-6 h-6 rounded-full bg-amber-500 border-2 border-transparent" data-pencolor="#f59e0b"></button>
+              <button onclick="setCanvasColor('#ffffff')" class="w-6 h-6 rounded-full bg-white border-2 border-transparent" data-pencolor="#ffffff"></button>
+            </div>
+
+            <!-- Clear Canvas Button -->
+            <button onclick="clearCanvas()" class="px-3.5 py-1.5 rounded-full text-xs font-mono bg-red-500/20 text-red-400 hover:bg-red-500/30 transition border border-red-500/30">
+              Clear Canvas
+            </button>
+          </div>
+
+          <!-- The HTML5 Drawing Canvas Container -->
+          <div class="relative w-full h-[320px] sm:h-[440px] rounded-2xl overflow-hidden bg-[#0a0c12] border border-white/15 touch-none">
+            <canvas id="interactiveCanvas" class="w-full h-full cursor-crosshair"></canvas>
+            
+            <div class="absolute bottom-4 left-4 pointer-events-none bg-black/60 backdrop-blur px-3 py-1 rounded-full border border-white/10 text-[11px] font-mono text-neutral-400">
+              Simulating: <span id="currentToolLabel" class="text-white">Ink Calligraphy • 120Hz Low Latency</span>
+            </div>
+            
+            <div class="absolute top-4 right-4 pointer-events-none bg-emerald-500/20 border border-emerald-500/30 text-emerald-400 text-[10px] px-2.5 py-1 rounded-full font-mono">
+              Hover & Squeeze Detection Active
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- SECTION: PRODUCTIVITY & MULTITASKING SIMULATOR -->
+    <section id="multitask" class="py-24 bg-brand-deep relative border-t border-white/5">
+      <div class="max-w-7xl mx-auto px-6">
+        <div class="text-center mb-16">
+          <p class="text-xs font-semibold uppercase tracking-widest text-purple-400 mb-2">Stage Matrix OS</p>
+          <h2 class="text-4xl sm:text-6xl font-extrabold text-white tracking-tight">Desktop power in fluid tablet form.</h2>
+          <p class="text-neutral-400 max-w-xl mx-auto mt-4 text-sm sm:text-base">
+            Work with full desktop workspaces. Run Xcode, Blender, DaVinci Resolve, and terminal pipelines side-by-side with zero stutter.
+          </p>
+
+          <!-- Preset Workflow Buttons -->
+          <div class="flex flex-wrap items-center justify-center gap-3 mt-8">
+            <button onclick="setMultitaskPreset('code')" class="multitask-btn px-4 py-2 rounded-full text-xs font-semibold bg-white text-black transition">
+              Developer Pipeline (IDE + Server Logs)
+            </button>
+            <button onclick="setMultitaskPreset('creative')" class="multitask-btn px-4 py-2 rounded-full text-xs font-semibold bg-neutral-800 text-neutral-300 hover:text-white transition">
+              Cinema 4K (Color Grading + Scope)
+            </button>
+            <button onclick="setMultitaskPreset('gaming')" class="multitask-btn px-4 py-2 rounded-full text-xs font-semibold bg-neutral-800 text-neutral-300 hover:text-white transition">
+              Game Engine (Unity Viewport + C# Scripts)
+            </button>
+          </div>
+        </div>
+
+        <!-- Interactive Split Screen Display Container -->
+        <div class="max-w-5xl mx-auto glass-card rounded-3xl p-6 sm:p-8 border border-white/10">
+          <div id="multitaskViewport" class="w-full h-80 sm:h-96 rounded-2xl grid grid-cols-1 md:grid-cols-2 gap-3 p-3 bg-black/60 border border-white/10">
+            
+            <!-- Window A -->
+            <div id="windowA" class="glass-card rounded-xl p-4 flex flex-col justify-between border border-white/10 transition-all duration-300">
+              <div class="flex items-center justify-between text-xs pb-2 border-b border-white/10">
+                <span class="font-bold text-blue-400 flex items-center gap-2" id="winATitle">
+                  <span class="w-2.5 h-2.5 rounded-full bg-blue-500"></span> VS Code Web • aether_core.py
+                </span>
+                <span class="text-[10px] text-neutral-400 font-mono">Stage 1</span>
+              </div>
+              <div class="font-mono text-[11px] text-neutral-300 space-y-1 my-3 overflow-y-auto" id="winAContent">
+                <p><span class="text-purple-400">import</span> torch, aether_vulkan</p>
+                <p><span class="text-blue-400">class</span> <span class="text-emerald-400">PadEngine</span>(nn.Module):</p>
+                <p class="pl-4">def __init__(self):</p>
+                <p class="pl-8">self.tandem_layers = 120</p>
+                <p class="pl-8">self.render_raytracing = True</p>
+                <p class="text-neutral-500"># Compiling TSMC 3nm NPU kernel...</p>
+              </div>
+              <div class="text-[10px] text-emerald-400 font-mono">Process: Active (0.8% CPU)</div>
+            </div>
+
+            <!-- Window B -->
+            <div id="windowB" class="glass-card rounded-xl p-4 flex flex-col justify-between border border-white/10 transition-all duration-300">
+              <div class="flex items-center justify-between text-xs pb-2 border-b border-white/10">
+                <span class="font-bold text-emerald-400 flex items-center gap-2" id="winBTitle">
+                  <span class="w-2.5 h-2.5 rounded-full bg-emerald-500"></span> Live Cluster Telemetry
+                </span>
+                <span class="text-[10px] text-neutral-400 font-mono">Stage 2</span>
+              </div>
+              <div class="space-y-2 my-3 text-xs" id="winBContent">
+                <div class="flex justify-between text-[11px] font-mono text-neutral-400">
+                  <span>NPU TOPS Load</span>
+                  <span class="text-white">58.4 / 60.0 TOPS</span>
+                </div>
+                <div class="w-full bg-neutral-800 h-2 rounded-full overflow-hidden">
+                  <div class="bg-blue-500 h-full w-[94%]"></div>
+                </div>
+                <div class="flex justify-between text-[11px] font-mono text-neutral-400">
+                  <span>Unified LPDDR5X (24GB)</span>
+                  <span class="text-white">6.2 GB In Use</span>
+                </div>
+                <div class="w-full bg-neutral-800 h-2 rounded-full overflow-hidden">
+                  <div class="bg-emerald-500 h-full w-[26%]"></div>
+                </div>
+              </div>
+              <div class="text-[10px] text-neutral-400 font-mono">Memory Bandwidth: 300 GB/s</div>
+            </div>
+
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- SECTION: APPLE-GRADE BENTO SPEC GRID -->
+    <section id="specs" class="py-24 bg-black relative border-t border-white/5">
+      <div class="max-w-7xl mx-auto px-6">
+        <div class="text-center mb-16">
+          <p class="text-xs font-semibold uppercase tracking-widest text-neutral-400 mb-2">Architectural Superiority</p>
+          <h2 class="text-4xl sm:text-6xl font-extrabold text-white tracking-tight">Every millimeter pushed to the limit.</h2>
+        </div>
+
+        <!-- Bento Grid Structure -->
+        <div class="grid grid-cols-1 md:grid-cols-3 lg:grid-cols-4 gap-4">
+          
+          <!-- Bento 1: Tandem OLED Display (Span 2) -->
+          <div class="glass-card md:col-span-2 p-8 rounded-3xl relative overflow-hidden flex flex-col justify-between group">
+            <div class="absolute -right-10 -bottom-10 w-60 h-60 bg-blue-500/10 rounded-full blur-3xl pointer-events-none group-hover:bg-blue-500/20 transition duration-500"></div>
+            <div>
+              <span class="text-blue-400 text-xs font-bold uppercase tracking-wider font-mono">Ultra Retina XDR</span>
+              <h3 class="text-3xl font-bold text-white mt-2">Tandem OLED Technology</h3>
+              <p class="text-neutral-400 text-xs sm:text-sm mt-3 max-w-md">
+                Two organic light-emitting layers combine light output to produce unprecedented full-screen 1,600 nits and peak 2,800 nits HDR brilliance with 2,000,000:1 contrast.
+              </p>
+            </div>
+            <div class="mt-8 flex items-baseline gap-3">
+              <span class="text-5xl font-extrabold text-white">2,800</span>
+              <span class="text-xs text-neutral-400 uppercase font-mono">Nits Peak • 1-120Hz ProMotion</span>
+            </div>
+          </div>
+
+          <!-- Bento 2: 5.1 mm Thinness -->
+          <div class="glass-card p-8 rounded-3xl flex flex-col justify-between">
+            <div>
+              <span class="text-cyan-400 text-xs font-bold uppercase tracking-wider font-mono">Micro-Precision</span>
+              <h3 class="text-3xl font-bold text-white mt-2">5.1 mm</h3>
+              <p class="text-neutral-400 text-xs mt-2">
+                The thinnest computing architecture on earth. Machined Grade 5 titanium frame resists flex and twisting forces.
+              </p>
+            </div>
+            <div class="mt-6 text-xs text-cyan-300 font-mono">Class 5 Aerospace Titanium</div>
+          </div>
+
+          <!-- Bento 3: Tensor Pad Max Silicon -->
+          <div class="glass-card p-8 rounded-3xl flex flex-col justify-between">
+            <div>
+              <span class="text-purple-400 text-xs font-bold uppercase tracking-wider font-mono">TSMC N3E 3nm</span>
+              <h3 class="text-2xl font-bold text-white mt-2">Quantum Tensor Max</h3>
+              <p class="text-neutral-400 text-xs mt-2">
+                12-core CPU, 16-core GPU with hardware ray tracing, and 60 TOPS neural engine for zero-lag local generative AI.
+              </p>
+            </div>
+            <div class="mt-6 text-xs text-purple-400 font-medium">60 TOPS On-Device AI</div>
+          </div>
+
+          <!-- Bento 4: Acoustic Spatial Array -->
+          <div class="glass-card p-8 rounded-3xl flex flex-col justify-between">
+            <div>
+              <span class="text-amber-400 text-xs font-bold uppercase tracking-wider font-mono">Cinematic Sound</span>
+              <h3 class="text-2xl font-bold text-white mt-2">6-Speaker Array</h3>
+              <p class="text-neutral-400 text-xs mt-2">
+                Four force-cancelling woofers and dual studio tweeters with wide Dolby Atmos spatial sound dispersion.
+              </p>
+            </div>
+            <div class="mt-6 text-xs text-neutral-400 font-mono">Studio-Quality 4-Mic Matrix</div>
+          </div>
+
+          <!-- Bento 5: Battery & 120W HyperCharge (Span 2) -->
+          <div class="glass-card md:col-span-2 p-8 rounded-3xl flex flex-col justify-between">
+            <div>
+              <span class="text-emerald-400 text-xs font-bold uppercase tracking-wider font-mono">Dual-Cell Anode</span>
+              <h3 class="text-2xl font-bold text-white mt-2">10,800 mAh • 14 Hours Continuous Studio Work</h3>
+              <p class="text-neutral-400 text-xs sm:text-sm mt-2 max-w-md">
+                Silicon-carbon battery chemistry enables high energy density inside a 5.1mm chassis. Charge 0 to 80% in 28 minutes via 120W USB-C PD 3.1.
+              </p>
+            </div>
+            <div class="mt-6 flex gap-4 text-xs font-mono text-neutral-300">
+              <span class="text-emerald-400">120W HyperCharge</span>
+              <span>•</span>
+              <span>Magnetic Smart Docking</span>
+              <span>•</span>
+              <span>Reverse Wireless Charge</span>
+            </div>
+          </div>
+
+          <!-- Bento 6: Thunderbolt 4 & Dual 6K Displays -->
+          <div class="glass-card p-8 rounded-3xl flex flex-col justify-between">
+            <div>
+              <span class="text-pink-400 text-xs font-bold uppercase tracking-wider font-mono">I/O Speed</span>
+              <h3 class="text-2xl font-bold text-white mt-2">40 Gbps USB 4</h3>
+              <p class="text-neutral-400 text-xs mt-2">
+                Drive up to two external 6K Apple Pro Display XDR monitors with full peripheral daisy chaining.
+              </p>
+            </div>
+            <div class="mt-6 text-xs text-pink-400 font-medium">Dual 6K @ 60Hz DisplayPort</div>
+          </div>
+
+        </div>
+
+        <!-- Expandable Full Specs Drawer Toggle -->
+        <div class="text-center mt-12">
+          <button onclick="toggleSpecsDrawer()" id="specsToggleBtn" class="inline-flex items-center gap-2 px-6 py-3 rounded-full bg-white/10 hover:bg-white/20 text-white text-xs font-semibold transition border border-white/10">
+            <span>View Full Technical Specification Sheet</span>
+            <svg id="specsArrow" class="w-4 h-4 transform transition-transform" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7"/></svg>
+          </button>
+        </div>
+
+        <!-- Collapsible Full Spec Table -->
+        <div id="fullSpecsTable" class="hidden mt-8 glass-card rounded-3xl p-6 sm:p-10 border border-white/10 transition-all">
+          <div class="divide-y divide-white/10 text-xs sm:text-sm">
+            <div class="py-4 grid grid-cols-1 md:grid-cols-3 gap-2">
+              <span class="text-neutral-400 font-medium">Form Factor</span>
+              <span class="md:col-span-2 text-white">13.0-inch (281.6 mm × 215.5 mm × 5.1 mm • 579g) or 11.0-inch (249.7 mm × 177.5 mm × 5.3 mm • 444g)</span>
+            </div>
+            <div class="py-4 grid grid-cols-1 md:grid-cols-3 gap-2">
+              <span class="text-neutral-400 font-medium">Display Architecture</span>
+              <span class="md:col-span-2 text-white">Tandem OLED Ultra Retina XDR (3000 × 2000 at 274 ppi), 10,000,000:1 contrast, 1–120Hz LTPO ProMotion, True Tone, Optional Nano-Texture Anti-Glare Glass</span>
+            </div>
+            <div class="py-4 grid grid-cols-1 md:grid-cols-3 gap-2">
+              <span class="text-neutral-400 font-medium">Silicon Architecture</span>
+              <span class="md:col-span-2 text-white">Quantum Tensor Pad Max (TSMC 3nm N3E), 4 Performance Cores @ 4.1GHz + 8 Efficiency Cores, 16-Core Neural GPU with Hardware Mesh Shading</span>
+            </div>
+            <div class="py-4 grid grid-cols-1 md:grid-cols-3 gap-2">
+              <span class="text-neutral-400 font-medium">Memory & Unified Storage</span>
+              <span class="md:col-span-2 text-white">16GB / 24GB Unified LPDDR5X (300GB/s bandwidth) • 256GB / 512GB / 1TB / 2TB NVMe Storage</span>
+            </div>
+            <div class="py-4 grid grid-cols-1 md:grid-cols-3 gap-2">
+              <span class="text-neutral-400 font-medium">Cameras & Sensors</span>
+              <span class="md:col-span-2 text-white">Landscape 12MP CenterStage Front Cam • 12MP Wide Rear Cam with LiDAR Scanner, Face Unlock, Dual Ambient Light Sensors</span>
+            </div>
+            <div class="py-4 grid grid-cols-1 md:grid-cols-3 gap-2">
+              <span class="text-neutral-400 font-medium">Wireless & Ports</span>
+              <span class="md:col-span-2 text-white">Thunderbolt 4 / USB-C 40Gbps, Wi-Fi 7 (802.11be, 2x2 MIMO), Bluetooth 5.4, Optional 5G Sub-6 & mmWave with Dual eSIM</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- SECTION: PRE-ORDER FOOTER BANNER -->
+    <section id="buy" class="py-24 bg-brand-deep relative border-t border-white/5 overflow-hidden">
+      <div class="max-w-4xl mx-auto px-6 text-center">
+        <h2 class="text-4xl sm:text-6xl font-extrabold text-white tracking-tight mb-4">
+          Unleash your greatest work.
+        </h2>
+        <p class="text-neutral-400 text-sm sm:text-base max-w-lg mx-auto mb-8">
+          Pre-order AETHER Pad Pro today. Complimentary Aether Pencil Pro 2 included with 1TB and 2TB configurations.
+        </p>
+
+        <div class="inline-flex flex-col sm:flex-row items-center gap-4">
+          <button onclick="openConfigModal()" class="w-full sm:w-auto bg-blue-600 hover:bg-blue-500 text-white font-semibold text-sm px-8 py-4 rounded-full transition transform hover:scale-105 active:scale-95 shadow-xl shadow-blue-600/30">
+            Configure & Pre-Order Now
+          </button>
+          <span class="text-xs text-neutral-400">Trade-in eligible: Save up to $700</span>
+        </div>
+
+        <div class="mt-12 flex justify-center items-center gap-8 text-xs text-neutral-500">
+          <div class="flex items-center gap-2">
+            <svg class="w-4 h-4 text-emerald-400" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7"/></svg>
+            Free Express Global Shipping
+          </div>
+          <div class="flex items-center gap-2">
+            <svg class="w-4 h-4 text-emerald-400" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7"/></svg>
+            14-Day Free Evaluation Returns
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- APPLE-STYLE FOOTER -->
+  <footer class="bg-black text-neutral-500 text-[11px] py-12 border-t border-white/10">
+    <div class="max-w-7xl mx-auto px-6">
+      <p class="mb-4 leading-relaxed">
+        1. 13-inch and 11-inch screen sizes are measured diagonally as a rectangle. Actual viewable area is slightly less due to rounded corners. <br>
+        2. AETHER Pencil Pro 2 and Floating Keyboard sold separately unless included in designated promotional bundles. Battery life claims based on standard creative workflows with Wi-Fi enabled.
+      </p>
+      <div class="border-t border-white/5 pt-6 flex flex-col sm:flex-row justify-between items-center gap-4">
+        <div>Copyright © 2026 AETHER Technologies Inc. All rights reserved.</div>
+        <div class="flex space-x-6">
+          <a href="#" class="hover:text-white transition">Privacy Policy</a>
+          <a href="#" class="hover:text-white transition">Terms of Sale</a>
+          <a href="#" class="hover:text-white transition">Legal Notice</a>
+          <a href="#" class="hover:text-white transition">DuckDNS Portal</a>
+        </div>
+      </div>
+    </div>
+  </footer>
+
+  <!-- INTERACTIVE PRE-ORDER CONFIGURATOR MODAL -->
+  <div id="configModal" class="fixed inset-0 z-50 flex items-center justify-center p-4 bg-black/80 backdrop-blur-xl hidden opacity-0 transition-opacity duration-300">
+    <div class="bg-[#101217] border border-white/15 w-full max-w-2xl rounded-3xl p-6 sm:p-8 relative shadow-2xl overflow-y-auto max-h-[92vh]">
+      
+      <!-- Close button -->
+      <button onclick="closeConfigModal()" class="absolute top-6 right-6 text-neutral-400 hover:text-white transition p-1">
+        <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12"/></svg>
+      </button>
+
+      <div class="mb-6">
+        <span class="text-blue-400 text-xs font-bold uppercase tracking-wider font-mono">Custom Studio Order</span>
+        <h3 class="text-2xl font-bold text-white mt-1">Configure your AETHER Pad Pro</h3>
+        <p class="text-xs text-neutral-400">Select display size, glass treatment, finish, storage, and wireless module.</p>
+      </div>
+
+      <!-- Config 1: Size -->
+      <div class="space-y-3 mb-5">
+        <label class="text-xs font-semibold text-white block">1. Select Display Size</label>
+        <div class="grid grid-cols-2 gap-3">
+          <button onclick="selectPadSize(11, 899)" id="size-11" class="size-btn border border-white/10 bg-white/5 p-3 rounded-2xl text-left transition">
+            <div class="text-sm font-bold text-white">11-inch Display</div>
+            <div class="text-[11px] text-neutral-400 mt-1">From $899 • Ultra Portable</div>
+          </button>
+          <button onclick="selectPadSize(13, 1199)" id="size-13" class="size-btn border border-blue-500 bg-white/5 p-3 rounded-2xl text-left transition">
+            <div class="text-sm font-bold text-white">13-inch Display</div>
+            <div class="text-[11px] text-neutral-400 mt-1">From $1,199 • Expansive Canvas</div>
+          </button>
+        </div>
+      </div>
+
+      <!-- Config 2: Glass Surface -->
+      <div class="space-y-3 mb-5">
+        <label class="text-xs font-semibold text-white block">2. Display Glass Finish</label>
+        <div class="grid grid-cols-2 gap-3">
+          <button onclick="selectGlass('standard', 0)" id="glass-standard" class="glass-btn border border-blue-500 bg-white/5 p-3 rounded-2xl text-left transition">
+            <div class="text-xs font-bold text-white">Standard Glossy Tandem OLED</div>
+            <div class="text-[11px] text-neutral-400 mt-1">Deepest inky blacks & contrast</div>
+          </button>
+          <button onclick="selectGlass('nano', 100)" id="glass-nano" class="glass-btn border border-white/10 bg-white/5 p-3 rounded-2xl text-left transition">
+            <div class="text-xs font-bold text-white">Nano-Texture Matte Glass (+$100)</div>
+            <div class="text-[11px] text-neutral-400 mt-1">Etched anti-glare, paper-feel drawing</div>
+          </button>
+        </div>
+      </div>
+
+      <!-- Config 3: Finish -->
+      <div class="space-y-3 mb-5">
+        <label class="text-xs font-semibold text-white block">3. Select Finish</label>
+        <div class="grid grid-cols-2 sm:grid-cols-4 gap-2.5" id="modalColors">
+          <button onclick="selectModalPadColor('obsidian')" class="modal-color-opt border border-blue-500 bg-white/5 p-2.5 rounded-2xl flex items-center gap-2 text-left transition" data-modalcolor="obsidian">
+            <span class="w-4 h-4 rounded-full bg-[#1b1c20] border border-white/30"></span>
+            <span class="text-xs text-white">Obsidian</span>
+          </button>
+          <button onclick="selectModalPadColor('titanium')" class="modal-color-opt border border-white/10 bg-white/5 p-2.5 rounded-2xl flex items-center gap-2 text-left transition" data-modalcolor="titanium">
+            <span class="w-4 h-4 rounded-full bg-[#8c8985] border border-white/30"></span>
+            <span class="text-xs text-white">Titanium</span>
+          </button>
+          <button onclick="selectModalPadColor('dune')" class="modal-color-opt border border-white/10 bg-white/5 p-2.5 rounded-2xl flex items-center gap-2 text-left transition" data-modalcolor="dune">
+            <span class="w-4 h-4 rounded-full bg-[#c8b39b] border border-white/30"></span>
+            <span class="text-xs text-white">Dune</span>
+          </button>
+          <button onclick="selectModalPadColor('cobalt')" class="modal-color-opt border border-white/10 bg-white/5 p-2.5 rounded-2xl flex items-center gap-2 text-left transition" data-modalcolor="cobalt">
+            <span class="w-4 h-4 rounded-full bg-[#203657] border border-white/30"></span>
+            <span class="text-xs text-white">Cobalt</span>
+          </button>
+        </div>
+      </div>
+
+      <!-- Config 4: Storage -->
+      <div class="space-y-3 mb-5">
+        <label class="text-xs font-semibold text-white block">4. Capacity & Memory</label>
+        <div class="grid grid-cols-4 gap-2">
+          <button onclick="selectPadStorage(256, 0)" id="pad-stor-256" class="pad-storage-btn border border-blue-500 bg-white/5 p-2.5 rounded-2xl text-center transition">
+            <div class="text-xs font-bold text-white">256 GB</div>
+            <div class="text-[10px] text-neutral-400 mt-0.5">16GB RAM</div>
+          </button>
+          <button onclick="selectPadStorage(512, 150)" id="pad-stor-512" class="pad-storage-btn border border-white/10 bg-white/5 p-2.5 rounded-2xl text-center transition">
+            <div class="text-xs font-bold text-white">512 GB</div>
+            <div class="text-[10px] text-neutral-400 mt-0.5">+$150</div>
+          </button>
+          <button onclick="selectPadStorage(1024, 350)" id="pad-stor-1024" class="pad-storage-btn border border-white/10 bg-white/5 p-2.5 rounded-2xl text-center transition">
+            <div class="text-xs font-bold text-white">1 TB</div>
+            <div class="text-[10px] text-neutral-400 mt-0.5">24GB • +$350</div>
+          </button>
+          <button onclick="selectPadStorage(2048, 750)" id="pad-stor-2048" class="pad-storage-btn border border-white/10 bg-white/5 p-2.5 rounded-2xl text-center transition">
+            <div class="text-xs font-bold text-white">2 TB</div>
+            <div class="text-[10px] text-neutral-400 mt-0.5">24GB • +$750</div>
+          </button>
+        </div>
+      </div>
+
+      <!-- Config 5: Accessories Add-ons -->
+      <div class="space-y-3 mb-6">
+        <label class="text-xs font-semibold text-white block">5. Professional Accessories</label>
+        <div class="space-y-2">
+          <label class="flex items-center justify-between p-3 rounded-2xl bg-white/5 border border-white/10 cursor-pointer hover:bg-white/10 transition">
+            <div class="flex items-center gap-3">
+              <input type="checkbox" id="addon-pencil" onchange="toggleAddon('pencil', 129)" class="rounded text-blue-600 focus:ring-0">
+              <span class="text-xs text-white font-medium">AETHER Pencil Pro 2 (Squeeze + Haptics)</span>
+            </div>
+            <span class="text-xs font-mono text-neutral-300">+$129</span>
+          </label>
+          <label class="flex items-center justify-between p-3 rounded-2xl bg-white/5 border border-white/10 cursor-pointer hover:bg-white/10 transition">
+            <div class="flex items-center gap-3">
+              <input type="checkbox" id="addon-keyboard" onchange="toggleAddon('keyboard', 299)" class="rounded text-blue-600 focus:ring-0">
+              <span class="text-xs text-white font-medium">Floating Cantilever Magic Keyboard</span>
+            </div>
+            <span class="text-xs font-mono text-neutral-300">+$299</span>
+          </label>
+        </div>
+      </div>
+
+      <!-- Total Price Bar & Checkout Action -->
+      <div class="pt-6 border-t border-white/10 flex items-center justify-between">
+        <div>
+          <span class="text-[11px] text-neutral-400 block font-mono">Calculated Total</span>
+          <span id="modalFinalPadPrice" class="text-3xl font-extrabold text-white">$1,199.00</span>
+        </div>
+        <button onclick="completePadOrder()" id="orderPadSubmitBtn" class="bg-blue-600 hover:bg-blue-500 text-white text-xs font-semibold px-7 py-3.5 rounded-full transition shadow-lg shadow-blue-600/30">
+          Place Pre-Order
+        </button>
+      </div>
+
+      <div id="orderSuccessMessage" class="hidden mt-4 p-4 rounded-2xl bg-emerald-500/10 border border-emerald-500/20 text-center">
+        <p class="text-xs font-semibold text-emerald-400">Pre-order allocated! Reference: #PAD-98310.</p>
+        <p class="text-[11px] text-neutral-400 mt-1">Delivery batch reserved with priority express dispatch.</p>
+      </div>
+    </div>
+  </div>
+
+  <!-- JAVASCRIPT: LOGIC & REAL-TIME INTERACTION -->
+  <script>
+    /* -------------------------------------------------------------
+       STATE MANAGEMENT FOR AETHER PAD PRO
+    -------------------------------------------------------------- */
+    const padState = {
+      size: 13,
+      basePrice: 1199,
+      glassAddon: 0,
+      storageAddon: 0,
+      pencilAddon: 0,
+      keyboardAddon: 0,
+      color: 'obsidian',
+      rotationAngle: 0,
+      canvasTool: 'ink',
+      canvasColor: '#3b82f6',
+      isDrawing: false,
+      lastX: 0,
+      lastY: 0
+    };
+
+    const padColorPalettes = {
+      obsidian: {
+        label: 'Cosmic Obsidian',
+        gradient: 'linear-gradient(145deg, #1f2127, #0e0f12)',
+        glow: 'rgba(59, 130, 246, 0.18)',
+        screenBg: 'linear-gradient(to top right, #0a0f24, #05060a, #1a102b)'
+      },
+      titanium: {
+        label: 'Natural Titanium',
+        gradient: 'linear-gradient(145deg, #878480, #54524f)',
+        glow: 'rgba(168, 162, 158, 0.22)',
+        screenBg: 'linear-gradient(to top right, #1a1a1c, #0e0e10, #1f1d19)'
+      },
+      dune: {
+        label: 'Starlight Dune',
+        gradient: 'linear-gradient(145deg, #d4beaa, #8f7964)',
+        glow: 'rgba(217, 119, 6, 0.22)',
+        screenBg: 'linear-gradient(to top right, #241a14, #100b08, #221410)'
+      },
+      cobalt: {
+        label: 'Deep Cobalt',
+        gradient: 'linear-gradient(145deg, #26426a, #0f1d30)',
+        glow: 'rgba(37, 99, 235, 0.25)',
+        screenBg: 'linear-gradient(to top right, #0b1a30, #040810, #121a36)'
+      }
+    };
+
+    /* -------------------------------------------------------------
+       COLOR SWITCHER LOGIC
+    -------------------------------------------------------------- */
+    function changePadColor(colorKey) {
+      const p = padColorPalettes[colorKey];
+      if (!p) return;
+      padState.color = colorKey;
+
+      const tabletModel = document.getElementById('tabletModel');
+      const padScreenBg = document.getElementById('padScreenBg');
+      const heroGlow = document.getElementById('heroGlow');
+      const currentColorLabel = document.getElementById('currentColorLabel');
+
+      if (tabletModel) tabletModel.style.background = p.gradient;
+      if (padScreenBg) padScreenBg.style.background = p.screenBg;
+      if (heroGlow) heroGlow.style.backgroundColor = p.glow;
+      if (currentColorLabel) currentColorLabel.innerText = `Finish: ${p.label}`;
+
+      // Update hero palette active border
+      document.querySelectorAll('#colorPickerHero button').forEach(btn => {
+        if (btn.getAttribute('data-color') === colorKey) {
+          btn.classList.add('border-white', 'ring-2', 'ring-blue-500/50');
+          btn.classList.remove('border-transparent');
+        } else {
+          btn.classList.remove('border-white', 'ring-2', 'ring-blue-500/50');
+          btn.classList.add('border-transparent');
+        }
+      });
+
+      // Synchronize backplate in 360 inspector
+      const padRotatorBackplate = document.getElementById('padRotatorBackplate');
+      if (padRotatorBackplate) padRotatorBackplate.style.background = p.gradient;
+
+      selectModalPadColor(colorKey);
+    }
+
+    /* -------------------------------------------------------------
+       3D PERSPECTIVE MOUSE & TOUCH TILT (HERO TABLET)
+    -------------------------------------------------------------- */
+    const tabletContainer = document.getElementById('tabletContainer');
+    const tabletModel = document.getElementById('tabletModel');
+
+    if (tabletContainer && tabletModel) {
+      tabletContainer.addEventListener('mousemove', (e) => {
+        const rect = tabletContainer.getBoundingClientRect();
+        const x = e.clientX - rect.left - rect.width / 2;
+        const y = e.clientY - rect.top - rect.height / 2;
+        
+        const rotateX = (-y / rect.height) * 20; // max 20 deg
+        const rotateY = (x / rect.width) * 24;
+
+        tabletModel.style.transform = `rotateX(${rotateX}deg) rotateY(${rotateY}deg) scale(1.02)`;
+      });
+
+      tabletContainer.addEventListener('mouseleave', () => {
+        tabletModel.style.transform = `rotateX(0deg) rotateY(0deg) scale(1)`;
+      });
+
+      tabletContainer.addEventListener('touchmove', (e) => {
+        if (e.touches.length > 0) {
+          const touch = e.touches[0];
+          const rect = tabletContainer.getBoundingClientRect();
+          const x = touch.clientX - rect.left - rect.width / 2;
+          const y = touch.clientY - rect.top - rect.height / 2;
+          const rotateX = (-y / rect.height) * 16;
+          const rotateY = (x / rect.width) * 18;
+          tabletModel.style.transform = `rotateX(${rotateX}deg) rotateY(${rotateY}deg)`;
+        }
+      }, { passive: true });
+
+      tabletContainer.addEventListener('touchend', () => {
+        tabletModel.style.transform = `rotateX(0deg) rotateY(0deg)`;
+      });
+    }
+
+    function triggerPencilNotice() {
+      const popup = document.getElementById('pencilPopup');
+      if (popup) {
+        popup.classList.remove('opacity-0');
+        setTimeout(() => popup.classList.add('opacity-0'), 2500);
+      }
+    }
+
+    /* -------------------------------------------------------------
+       360 ROTATION CHASSIS INSPECTOR
+    -------------------------------------------------------------- */
+    function handlePad360Slider(angle) {
+      padState.rotationAngle = angle;
+      const angleVal = document.getElementById('padAngleValue');
+      const chassis = document.getElementById('padRotatorChassis');
+      
+      let label = `${angle}°`;
+      if (angle >= 70 && angle <= 110) label = `${angle}° (5.1mm Razor Edge)`;
+      else if (angle >= 160 && angle <= 200) label = `${angle}° (Tandem OLED Front)`;
+      else if (angle >= 340 || angle <= 20) label = `${angle}° (Titanium Backplate)`;
+      
+      if (angleVal) angleVal.innerText = label;
+
+      if (chassis) {
+        const rad = (angle * Math.PI) / 180;
+        chassis.style.transform = `perspective(1200px) rotateY(${angle}deg)`;
+        const brightness = 0.5 + 0.5 * Math.abs(Math.cos(rad));
+        chassis.style.filter = `brightness(${brightness})`;
+      }
+    }
+
+    /* -------------------------------------------------------------
+       INTERACTIVE HTML5 DRAWING CANVAS (CREATIVE STUDIO)
+    -------------------------------------------------------------- */
+    const canvas = document.getElementById('interactiveCanvas');
+    const ctx = canvas ? canvas.getContext('2d') : null;
+
+    function resizeCanvas() {
+      if (!canvas) return;
+      const rect = canvas.getBoundingClientRect();
+      canvas.width = rect.width * window.devicePixelRatio;
+      canvas.height = rect.height * window.devicePixelRatio;
+      ctx.scale(window.devicePixelRatio, window.devicePixelRatio);
+      ctx.lineCap = 'round';
+      ctx.lineJoin = 'round';
+    }
+
+    window.addEventListener('resize', resizeCanvas);
+    window.addEventListener('DOMContentLoaded', () => {
+      resizeCanvas();
+      drawWelcomeStroke();
+    });
+
+    function drawWelcomeStroke() {
+      if (!ctx || !canvas) return;
+      ctx.strokeStyle = '#3b82f6';
+      ctx.lineWidth = 4;
+      ctx.shadowBlur = 10;
+      ctx.shadowColor = '#3b82f6';
+      
+      ctx.beginPath();
+      ctx.moveTo(40, 100);
+      ctx.bezierCurveTo(120, 20, 180, 200, 280, 120);
+      ctx.stroke();
+
+      ctx.fillStyle = 'rgba(255, 255, 255, 0.4)';
+      ctx.font = '12px "Plus Jakarta Sans"';
+      ctx.fillText('← Sketch with Pencil Pro 2 here', 300, 125);
+    }
+
+    function setBrush(tool) {
+      padState.canvasTool = tool;
+      const label = document.getElementById('currentToolLabel');
+      
+      document.querySelectorAll('.brush-btn').forEach(btn => {
+        btn.classList.remove('bg-white', 'text-black');
+        btn.classList.add('bg-white/10', 'text-neutral-300');
+      });
+      document.getElementById(`brush-${tool}`).classList.remove('bg-white/10', 'text-neutral-300');
+      document.getElementById(`brush-${tool}`).classList.add('bg-white', 'text-black');
+
+      if (label) {
+        if (tool === 'ink') label.innerText = 'Ink Calligraphy • 120Hz ProMotion';
+        if (tool === 'glow') label.innerText = 'Cyber Glow Neon • NPU Accelerated';
+        if (tool === 'pencil') label.innerText = 'Graphite Pencil • Tilt & Shading';
+        if (tool === 'eraser') label.innerText = 'Precision Pixel Eraser';
+      }
+    }
+
+    function setCanvasColor(hex) {
+      padState.canvasColor = hex;
+      document.querySelectorAll('[data-pencolor]').forEach(btn => {
+        if (btn.getAttribute('data-pencolor') === hex) {
+          btn.classList.add('border-white', 'ring-2', 'ring-blue-500/50');
+        } else {
+          btn.classList.remove('border-white', 'ring-2', 'ring-blue-500/50');
+        }
+      });
+    }
+
+    function clearCanvas() {
+      if (!ctx || !canvas) return;
+      ctx.clearRect(0, 0, canvas.width, canvas.height);
+    }
+
+    // Mouse & Touch events on Canvas
+    if (canvas) {
+      function startDraw(e) {
+        padState.isDrawing = true;
+        const pos = getPos(e);
+        padState.lastX = pos.x;
+        padState.lastY = pos.y;
+      }
+
+      function draw(e) {
+        if (!padState.isDrawing || !ctx) return;
+        const pos = getPos(e);
+
+        ctx.beginPath();
+        ctx.moveTo(padState.lastX, padState.lastY);
+        ctx.lineTo(pos.x, pos.y);
+
+        if (padState.canvasTool === 'eraser') {
+          ctx.strokeStyle = '#0a0c12';
+          ctx.lineWidth = 24;
+          ctx.shadowBlur = 0;
+        } else if (padState.canvasTool === 'glow') {
+          ctx.strokeStyle = padState.canvasColor;
+          ctx.lineWidth = 5;
+          ctx.shadowBlur = 18;
+          ctx.shadowColor = padState.canvasColor;
+        } else if (padState.canvasTool === 'pencil') {
+          ctx.strokeStyle = padState.canvasColor;
+          ctx.lineWidth = 2;
+          ctx.shadowBlur = 1;
+          ctx.shadowColor = 'transparent';
+        } else { // Ink
+          ctx.strokeStyle = padState.canvasColor;
+          ctx.lineWidth = 4;
+          ctx.shadowBlur = 0;
+        }
+
+        ctx.stroke();
+        padState.lastX = pos.x;
+        padState.lastY = pos.y;
+      }
+
+      function stopDraw() {
+        padState.isDrawing = false;
+      }
+
+      function getPos(e) {
+        const rect = canvas.getBoundingClientRect();
+        const clientX = e.touches ? e.touches[0].clientX : e.clientX;
+        const clientY = e.touches ? e.touches[0].clientY : e.clientY;
+        return {
+          x: clientX - rect.left,
+          y: clientY - rect.top
+        };
+      }
+
+      canvas.addEventListener('mousedown', startDraw);
+      canvas.addEventListener('mousemove', draw);
+      window.addEventListener('mouseup', stopDraw);
+
+      canvas.addEventListener('touchstart', (e) => { e.preventDefault(); startDraw(e); }, { passive: false });
+      canvas.addEventListener('touchmove', (e) => { e.preventDefault(); draw(e); }, { passive: false });
+      canvas.addEventListener('touchend', stopDraw);
+    }
+
+    /* -------------------------------------------------------------
+       MULTITASKING PRESETS SIMULATION
+    -------------------------------------------------------------- */
+    const multitaskPresets = {
+      code: {
+        winATitle: 'VS Code Web • aether_core.py',
+        winAContent: `
+          <p><span class="text-purple-400">import</span> torch, aether_vulkan</p>
+          <p><span class="text-blue-400">class</span> <span class="text-emerald-400">PadEngine</span>(nn.Module):</p>
+          <p class="pl-4">def __init__(self):</p>
+          <p class="pl-8">self.tandem_layers = 120</p>
+          <p class="pl-8">self.render_raytracing = True</p>
+          <p class="text-neutral-500"># Compiling TSMC 3nm NPU kernel...</p>`,
+        winBTitle: 'Live Cluster Telemetry',
+        winBContent: `
+          <div class="flex justify-between text-[11px] font-mono text-neutral-400">
+            <span>NPU TOPS Load</span>
+            <span class="text-white">58.4 / 60.0 TOPS</span>
+          </div>
+          <div class="w-full bg-neutral-800 h-2 rounded-full overflow-hidden">
+            <div class="bg-blue-500 h-full w-[94%]"></div>
+          </div>
+          <div class="flex justify-between text-[11px] font-mono text-neutral-400">
+            <span>Unified LPDDR5X (24GB)</span>
+            <span class="text-white">6.2 GB In Use</span>
+          </div>
+          <div class="w-full bg-neutral-800 h-2 rounded-full overflow-hidden">
+            <div class="bg-emerald-500 h-full w-[26%]"></div>
+          </div>`
+      },
+      creative: {
+        winATitle: 'DaVinci Resolve • 8K ProRes LOG',
+        winAContent: `
+          <div class="h-28 bg-neutral-900 rounded-lg flex items-center justify-center border border-white/10 relative overflow-hidden">
+            <span class="text-xs text-neutral-400">Color Grade Timeline • Rec.2020 PQ</span>
+          </div>
+          <div class="flex gap-2 text-[10px] text-neutral-300">
+            <span class="bg-white/10 px-2 py-0.5 rounded">Node 1: Exposure</span>
+            <span class="bg-white/10 px-2 py-0.5 rounded">Node 2: Tandem LUT</span>
+          </div>`,
+        winBTitle: 'Waveform & Vectorscope HDR',
+        winBContent: `
+          <div class="h-28 bg-neutral-950 rounded-lg border border-white/10 p-2 flex flex-col justify-end">
+            <div class="flex items-end gap-1 h-20">
+              <span class="w-2 h-16 bg-blue-500 rounded-t"></span>
+              <span class="w-2 h-12 bg-emerald-500 rounded-t"></span>
+              <span class="w-2 h-20 bg-amber-400 rounded-t"></span>
+              <span class="w-2 h-14 bg-purple-500 rounded-t"></span>
+            </div>
+          </div>
+          <span class="text-[10px] text-emerald-400 font-mono">1,600 nits Sustained Display Active</span>`
+      },
+      gaming: {
+        winATitle: 'Unity Engine • Raytraced Scene',
+        winAContent: `
+          <div class="h-28 bg-gradient-to-tr from-indigo-950 to-neutral-900 rounded-lg flex items-center justify-center border border-white/10">
+            <div class="text-center">
+              <div class="text-xs font-bold text-white">CyberBlade Universe</div>
+              <div class="text-[10px] font-mono text-emerald-400">120 FPS Locked • MetalFX</div>
+            </div>
+          </div>`,
+        winBTitle: 'C# Script Editor • PlayerPhysics.cs',
+        winBContent: `
+          <p class="font-mono text-[10px] text-neutral-300">void FixedUpdate() {</p>
+          <p class="font-mono text-[10px] pl-4 text-purple-400">ApplyHapticImpulse(stylus.Force);</p>
+          <p class="font-mono text-[10px] pl-4 text-neutral-400">// TSMC 3nm zero latency feedback</p>
+          <p class="font-mono text-[10px] text-neutral-300">}</p>`
+      }
+    };
+
+    function setMultitaskPreset(presetKey) {
+      const data = multitaskPresets[presetKey];
+      if (!data) return;
+
+      document.getElementById('winATitle').innerHTML = `<span class="w-2.5 h-2.5 rounded-full bg-blue-500"></span> ${data.winATitle}`;
+      document.getElementById('winAContent').innerHTML = data.winAContent;
+      document.getElementById('winBTitle').innerHTML = `<span class="w-2.5 h-2.5 rounded-full bg-emerald-500"></span> ${data.winBTitle}`;
+      document.getElementById('winBContent').innerHTML = data.winBContent;
+
+      document.querySelectorAll('.multitask-btn').forEach(btn => {
+        btn.classList.remove('bg-white', 'text-black');
+        btn.classList.add('bg-neutral-800', 'text-neutral-300');
+      });
+      event.target.classList.remove('bg-neutral-800', 'text-neutral-300');
+      event.target.classList.add('bg-white', 'text-black');
+    }
+
+    /* -------------------------------------------------------------
+       SPECS DRAWER TOGGLE
+    -------------------------------------------------------------- */
+    function toggleSpecsDrawer() {
+      const table = document.getElementById('fullSpecsTable');
+      const arrow = document.getElementById('specsArrow');
+      if (table.classList.contains('hidden')) {
+        table.classList.remove('hidden');
+        arrow.style.transform = 'rotate(180deg)';
+      } else {
+        table.classList.add('hidden');
+        arrow.style.transform = 'rotate(0deg)';
+      }
+    }
+
+    /* -------------------------------------------------------------
+       CONFIGURATOR MODAL & PRICE CALCULATION
+    -------------------------------------------------------------- */
+    function openConfigModal() {
+      const modal = document.getElementById('configModal');
+      modal.classList.remove('hidden');
+      setTimeout(() => modal.classList.remove('opacity-0'), 10);
+    }
+
+    function closeConfigModal() {
+      const modal = document.getElementById('configModal');
+      modal.classList.add('opacity-0');
+      setTimeout(() => modal.classList.add('hidden'), 300);
+    }
+
+    function updateCalculatedPrice() {
+      const total = padState.basePrice + padState.glassAddon + padState.storageAddon + padState.pencilAddon + padState.keyboardAddon;
+      const display = document.getElementById('modalFinalPadPrice');
+      if (display) display.innerText = `$${total.toLocaleString()}.00`;
+    }
+
+    function selectPadSize(inches, price) {
+      padState.size = inches;
+      padState.basePrice = price;
+      
+      document.querySelectorAll('.size-btn').forEach(btn => {
+        btn.classList.remove('border-blue-500');
+        btn.classList.add('border-white/10');
+      });
+      document.getElementById(`size-${inches}`).classList.add('border-blue-500');
+      document.getElementById(`size-${inches}`).classList.remove('border-white/10');
+
+      updateCalculatedPrice();
+    }
+
+    function selectGlass(type, price) {
+      padState.glassAddon = price;
+      document.querySelectorAll('.glass-btn').forEach(btn => {
+        btn.classList.remove('border-blue-500');
+        btn.classList.add('border-white/10');
+      });
+      document.getElementById(`glass-${type}`).classList.add('border-blue-500');
+      document.getElementById(`glass-${type}`).classList.remove('border-white/10');
+
+      updateCalculatedPrice();
+    }
+
+    function selectModalPadColor(colorKey) {
+      document.querySelectorAll('.modal-color-opt').forEach(btn => {
+        if (btn.getAttribute('data-modalcolor') === colorKey) {
+          btn.classList.add('border-blue-500');
+          btn.classList.remove('border-white/10');
+        } else {
+          btn.classList.remove('border-blue-500');
+          btn.classList.add('border-white/10');
+        }
+      });
+    }
+
+    function selectPadStorage(gb, addPrice) {
+      padState.storageAddon = addPrice;
+      document.querySelectorAll('.pad-storage-btn').forEach(btn => {
+        btn.classList.remove('border-blue-500');
+        btn.classList.add('border-white/10');
+      });
+      document.getElementById(`pad-stor-${gb}`).classList.add('border-blue-500');
+      document.getElementById(`pad-stor-${gb}`).classList.remove('border-white/10');
+
+      updateCalculatedPrice();
+    }
+
+    function toggleAddon(type, price) {
+      if (type === 'pencil') {
+        const chk = document.getElementById('addon-pencil');
+        padState.pencilAddon = chk.checked ? price : 0;
+      } else if (type === 'keyboard') {
+        const chk = document.getElementById('addon-keyboard');
+        padState.keyboardAddon = chk.checked ? price : 0;
+      }
+      updateCalculatedPrice();
+    }
+
+    function completePadOrder() {
+      const btn = document.getElementById('orderPadSubmitBtn');
+      const msg = document.getElementById('orderSuccessMessage');
+      btn.disabled = true;
+      btn.innerText = 'Locking Allocation...';
+      
+      setTimeout(() => {
+        btn.classList.add('hidden');
+        msg.classList.remove('hidden');
+      }, 1200);
+    }
+
+    /* -------------------------------------------------------------
+       CLOCK SYNC
+    -------------------------------------------------------------- */
+    function updatePadClock() {
+      const now = new Date();
+      const hrs = String(now.getHours()).padStart(2, '0');
+      const mins = String(now.getMinutes()).padStart(2, '0');
+      const clk = document.getElementById('padClock');
+      if (clk) clk.innerText = `${hrs}:${mins} AM`;
+    }
+    setInterval(updatePadClock, 1000);
+    updatePadClock();
+  </script>
+</body>
+</html>
